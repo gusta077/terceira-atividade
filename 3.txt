@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  SafeAreaView,
+} from "react-native";
+
+const Cell = ({ index }) => {
+  const [isPressed, setIsPressed] = useState(false);
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.cell,
+        { backgroundColor: isPressed ? "#0F9D58" : "#E0E0E0" },
+      ]}
+      onPress={() => setIsPressed(!isPressed)}
+      activeOpacity={0.8}
+    >
+      <Text style={styles.cellText}>{index + 1}</Text>
+    </TouchableOpacity>
+  );
+};
+
+export default function App() {
+  const cellsArray = Array.from({ length: 9 });
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>Ex 03 - Grid 3x3</Text>
+
+      {}
+      <View style={styles.gridContainer}>
+        {cellsArray.map((_, index) => (
+          <Cell key={index} index={index} />
+        ))}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#F5F7FA",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 30,
+    color: "#333",
+  },
+  gridContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    width: "100%",
+    maxWidth: 360,
+  },
+  cell: {
+    width: "33.33%",
+    aspectRatio: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#FFF",
+  },
+  cellText: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#555",
+  },
+});

@@ -1,0 +1,175 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+  useColorScheme,
+  SafeAreaView,
+} from "react-native";
+
+// Lista de fotos de exemplo para o grid
+const MEUS_POSTS = [
+  { id: "1", imagem: "https://picsum.photos/200" },
+  { id: "2", imagem: "https://picsum.photos/201" },
+  { id: "3", imagem: "https://picsum.photos/202" },
+  { id: "4", imagem: "https://picsum.photos/203" },
+  { id: "5", imagem: "https://picsum.photos/204" },
+  { id: "6", imagem: "https://picsum.photos/205" },
+];
+
+export default function App() {
+  // Verificando se o celular está no modo escuro
+  const temaEscuro = useColorScheme() === "dark";
+
+  // Estado simples para o botão seguir
+  const [seguindo, setSeguindo] = useState(false);
+
+  return (
+    <SafeAreaView
+      style={[styles.tela, { backgroundColor: temaEscuro ? "#333" : "#FFF" }]}
+    >
+      {/* 1. CABEÇALHO DO PERFIL */}
+      <View
+        style={[
+          styles.cartao,
+          { backgroundColor: temaEscuro ? "#444" : "#EEE" },
+        ]}
+      >
+        <View style={styles.perfilTopo}>
+          <Image
+            source={{ uri: "https://github.com/github.png" }}
+            style={styles.fotoCirculo}
+          />
+          <View>
+            <Text
+              style={[styles.nome, { color: temaEscuro ? "#FFF" : "#000" }]}
+            >
+              Gustavo Batista de Oliveira
+            </Text>
+            <Text style={{ color: temaEscuro ? "#CCC" : "#666" }}>
+              Estudante do IFRJ Campus Niteroi 6 periodo do curso de informatica
+            </Text>
+          </View>
+        </View>
+
+        {/* 2. LINHA DE STATUS (3 COLUNAS) */}
+        <View style={styles.statusLinha}>
+          <View style={styles.itemStatus}>
+            <Text
+              style={[styles.numero, { color: temaEscuro ? "#FFF" : "#000" }]}
+            >
+              6
+            </Text>
+            <Text style={{ color: temaEscuro ? "#CCC" : "#666" }}>Posts</Text>
+          </View>
+          <View style={styles.itemStatus}>
+            <Text
+              style={[styles.numero, { color: temaEscuro ? "#FFF" : "#000" }]}
+            >
+              150
+            </Text>
+            <Text style={{ color: temaEscuro ? "#CCC" : "#666" }}>
+              Seguidores
+            </Text>
+          </View>
+          <View style={styles.itemStatus}>
+            <Text
+              style={[styles.numero, { color: temaEscuro ? "#FFF" : "#000" }]}
+            >
+              80
+            </Text>
+            <Text style={{ color: temaEscuro ? "#CCC" : "#666" }}>
+              Seguindo
+            </Text>
+          </View>
+        </View>
+
+        {/* 3. BOTÃO SEGUIR */}
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            { backgroundColor: seguindo ? "#777" : "#007BFF" },
+          ]}
+          onPress={() => setSeguindo(!seguindo)}
+        >
+          <Text style={styles.textoBotao}>
+            {seguindo ? "Parar de Seguir" : "Seguir"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* 4. GRID DE FOTOS (3 COLUNAS) */}
+      <FlatList
+        data={MEUS_POSTS}
+        numColumns={3}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Image source={{ uri: item.imagem }} style={styles.fotoGrid} />
+        )}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+  },
+  cartao: {
+    padding: 20,
+    margin: 10,
+    borderRadius: 10,
+    // Sombras simples para Android e iOS
+    elevation: 5,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+  },
+  perfilTopo: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  fotoCirculo: {
+    width: 60,
+    height: 60,
+    borderRadius: 30, // Metade do tamanho vira um círculo
+    marginRight: 15,
+  },
+  nome: {
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+  statusLinha: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderColor: "#ccc",
+  },
+  itemStatus: {
+    alignItems: "center",
+  },
+  numero: {
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  botao: {
+    padding: 10,
+    borderRadius: 5,
+    alignItems: "center",
+    marginTop: 10,
+  },
+  textoBotao: {
+    color: "#FFF",
+    fontWeight: "bold",
+  },
+  fotoGrid: {
+    width: "33%", // Ocupa um terço da largura
+    height: 120,
+    margin: 1,
+  },
+});

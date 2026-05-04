@@ -1,0 +1,123 @@
+import React from "react";
+import { SafeAreaView } from "react-native";
+import styled, { ThemeProvider } from "styled-components/native";
+
+const myTheme = {
+  colors: {
+    background: "#F0F4F8",
+    surface: "#FFFFFF",
+    primary: "#D9534F",
+    textMain: "#2C3E50",
+    textMuted: "#7F8C8D",
+  },
+  typography: {
+    h1: "28px",
+    h2: "22px",
+    body: "16px",
+    caption: "12px",
+  },
+  spacing: {
+    small: "8px",
+    medium: "16px",
+    large: "24px",
+  },
+};
+
+const H1 = styled.Text`
+  font-size: ${({ theme }) => theme.typography.h1};
+  font-weight: bold;
+  color: ${({ theme }) => theme.colors.textMain};
+  margin-bottom: ${({ theme }) => theme.spacing.small};
+`;
+
+const H2 = styled.Text`
+  font-size: ${({ theme }) => theme.typography.h2};
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.textMain};
+  margin-bottom: ${({ theme }) => theme.spacing.small};
+`;
+
+const Body = styled.Text`
+  font-size: ${({ theme }) => theme.typography.body};
+  color: ${({ theme }) => theme.colors.textMain};
+  line-height: 24px;
+`;
+
+const Caption = styled.Text`
+  font-size: ${({ theme }) => theme.typography.caption};
+  color: ${({ theme }) => theme.colors.textMuted};
+  margin-top: ${({ theme }) => theme.spacing.small};
+`;
+const Card = styled.View`
+  background-color: ${({ theme }) => theme.colors.surface};
+  /* Se $spacing for passado, usa ele. Se não, usa o medium do tema */
+  padding: ${({ $spacing, theme }) => $spacing || theme.spacing.medium};
+  border-radius: 12px;
+  margin-bottom: ${({ theme }) => theme.spacing.medium};
+
+  /* Sombras nativas */
+  elevation: 3;
+  shadow-color: #000;
+  shadow-offset: 0px 2px;
+  shadow-opacity: 0.1;
+  shadow-radius: 4px;
+`;
+const ButtonContainer = styled.TouchableOpacity`
+  background-color: ${({ theme }) => theme.colors.primary};
+  padding: ${({ theme }) => theme.spacing.medium};
+  border-radius: 8px;
+  align-items: center;
+  margin-top: ${({ theme }) => theme.spacing.medium};
+`;
+
+const ButtonText = styled.Text`
+  color: #ffffff;
+  font-size: ${({ theme }) => theme.typography.body};
+  font-weight: bold;
+`;
+const Button = ({ title, onPress }) => (
+  <ButtonContainer onPress={onPress} activeOpacity={0.8}>
+    <ButtonText>{title}</ButtonText>
+  </ButtonContainer>
+);
+const Container = styled.SafeAreaView`
+  flex: 1;
+  background-color: ${({ theme }) => theme.colors.background};
+  padding: ${({ theme }) => theme.spacing.large};
+`;
+
+export default function App() {
+  return (
+    <ThemeProvider theme={myTheme}>
+      <Container>
+        <H1>Meu Design System</H1>
+        <Body>
+          Todos os componentes desta tela estão consumindo as cores e fontes do
+          ThemeProvider automaticamente.
+        </Body>
+
+        {}
+        <Card>
+          <H2>Card Padrão</H2>
+          <Body>
+            Este card usa o padding padrão definido no styled-component.
+          </Body>
+          <Caption>Atualizado há 5 min</Caption>
+        </Card>
+
+        {}
+        <Card $spacing="32px">
+          <H2>Card Espaçoso</H2>
+          <Body>
+            Este card recebeu a prop $spacing="32px", sobrescrevendo o padding
+            padrão de dentro do componente.
+          </Body>
+          <Button
+            title="Clique Aqui"
+            onPress={() => alert("Botão do Design System!")}
+          />
+        </Card>
+      </Container>
+    </ThemeProvider>
+  );
+}

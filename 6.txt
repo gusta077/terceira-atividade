@@ -1,0 +1,105 @@
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  ScrollView,
+  useWindowDimensions,
+} from "react-native";
+
+export default function App() {
+  
+  const { width, height } = useWindowDimensions();
+
+  
+  const isLandscape = width > height;
+
+  /
+  const paddingHorizontal = 20; 
+  const gap = 15; 
+
+  
+  const availableWidth = width - paddingHorizontal * 2;
+
+  
+  const cardWidth = isLandscape ? (availableWidth - gap) / 2 : availableWidth;
+
+  
+  const cards = [1, 2, 3, 4, 5, 6];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      {/* Header informativo */}
+      <View style={styles.header}>
+        <Text style={styles.title}>Ex 06 - Responsivo</Text>
+        <Text style={styles.info}>
+          Orientação:{" "}
+          {isLandscape ? "Landscape (2 Colunas)" : "Portrait (1 Coluna)"}
+        </Text>
+        <Text style={styles.info}>Largura atual: {Math.round(width)}px</Text>
+      </View>
+
+      {/* Lista de Cards */}
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.grid}>
+          {cards.map((item) => (
+            <View
+              key={item}
+             
+              style={[styles.card, { width: cardWidth }]}
+            >
+              <Text style={styles.cardText}>Card {item}</Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F7FA",
+  },
+  header: {
+    padding: 20,
+    alignItems: "center",
+    backgroundColor: "#FFF",
+    borderBottomWidth: 1,
+    borderColor: "#DDD",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  info: {
+    fontSize: 14,
+    color: "#666",
+    marginTop: 5,
+  },
+  scrollContainer: {
+    padding: 20,
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+  card: {
+    backgroundColor: "#E87C20", 
+    height: 150,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 15,
+    elevation: 3,
+  },
+  cardText: {
+    color: "#FFF",
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+});
